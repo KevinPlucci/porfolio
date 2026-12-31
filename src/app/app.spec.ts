@@ -1,6 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { existsSync } from 'node:fs';
 import { App } from './app';
+import { PERFIL } from './datos/perfil';
 import { PROYECTOS } from './datos/proyectos';
 import { Senal } from './nucleo/senal';
 
@@ -70,11 +71,11 @@ describe('Portfolio', () => {
     expect(senal.tituloEncendido()).toBe(true);
   });
 
-  it('el CV abre con el título universitario y no publica el teléfono', async () => {
+  it('ofrece el CV en PDF y no repite su detalle en la página', async () => {
     const { el } = await montar();
-    const cv = el.querySelector('app-cv')!.textContent!;
-    expect(cv.indexOf('Técnico Universitario')).toBeLessThan(cv.indexOf('Técnico electrónico'));
-    expect(cv).toContain('Experiencia laboral');
-    expect(cv).not.toMatch(/\+54/);
+    expect(existsSync(`public/${PERFIL.cvPdf}`)).toBe(true);
+    expect(el.querySelectorAll('a[download]').length).toBe(2);
+    expect(el.querySelectorAll('app-experiencia li').length).toBe(PERFIL.experiencia.length);
+    expect(el.textContent).not.toMatch(/\+54/);
   });
 });

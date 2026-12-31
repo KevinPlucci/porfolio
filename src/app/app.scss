@@ -58,9 +58,3 @@ footer {
   nav .marca { display: none; }
   nav div { justify-content: space-between; width: 100%; }
 }
-
-/* Al imprimir sale solo el CV. */
-@media print {
-  nav, footer, .inicio, .proyectos, #mas { display: none; }
-  .hoja { padding: 0; background: none; }
-}

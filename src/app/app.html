@@ -18,7 +18,7 @@
         cada pista, una tecnología. Tocá cualquiera para seguir la señal.
       </p>
       <p class="acciones">
-        <a class="boton claro" href="#cv">Ver mi CV</a>
+        <a class="boton claro" [href]="enlaceCv" target="_blank" rel="noopener" download>Descargar CV</a>
         <a class="boton borde" [href]="perfil.github" target="_blank" rel="noopener">GitHub</a>
         <a class="boton borde" [href]="perfil.linkedin" target="_blank" rel="noopener">LinkedIn</a>
       </p>
@@ -37,8 +37,8 @@
     <app-archivo />
   </section>
 
-  <section id="cv" class="banda hoja">
-    <app-cv />
+  <section id="experiencia" class="banda hoja">
+    <app-experiencia />
   </section>
 </main>
 

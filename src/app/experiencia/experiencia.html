@@ -1,0 +1,15 @@
+<img [src]="perfil.foto" [alt]="'Foto de ' + perfil.nombre" width="400" height="400" />
+
+<div>
+  <h2>Experiencia</h2>
+  <ul>
+    @for (t of perfil.experiencia; track t.lugar) {
+      <li>
+        <b>{{ t.titulo }}</b>
+        <span>{{ t.lugar }}</span>
+        <span class="periodo">{{ t.periodo }}</span>
+      </li>
+    }
+  </ul>
+  <a class="boton" [href]="enlaceCv" target="_blank" rel="noopener" download>Descargar CV en PDF</a>
+</div>

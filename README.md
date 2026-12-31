@@ -1,6 +1,6 @@
 # Portfolio de Kevin Plucci
 
-Portfolio y CV en una sola página. La portada es una placa de circuito: el título universitario es el
+Portfolio en una sola página, con el CV para descargar. La portada es una placa de circuito: el título universitario es el
 procesador, cada chip es un proyecto y cada pista, una tecnología que usa.
 
 **Stack:** Angular 22 (standalone, signals, OnPush, sin zone.js), TypeScript, SCSS y Vitest. No usa backend.
@@ -18,14 +18,12 @@ npm run build                  # dist/portfolio/browser
 
 | Quiero | Archivo |
 |---|---|
-| Cambiar el CV: experiencia, formación, habilidades | `src/app/datos/perfil.ts` |
+| Cambiar los datos o la lista de trabajos | `src/app/datos/perfil.ts` |
+| Cambiar el CV | reemplazar `public/kevin-plucci-cv.pdf` |
 | Agregar o editar un proyecto principal | `src/app/datos/proyectos.ts` (las pistas de la placa se rutean solas) |
 | Conectar un proyecto al procesador (hecho en la carrera) | `utn: true` en `src/app/datos/proyectos.ts` |
 | Agregar un trabajo a la lista | `src/app/datos/archivo.ts` |
 | Sumar capturas | `public/img/*.webp`, 1280 × 800 (o 480 × 1046 de teléfono) |
-| Ofrecer un PDF propio | dejarlo en `public/` y poner su nombre en `cvPdf` |
-
-Las secciones del CV sin datos no se muestran. Sin `cvPdf`, el botón «Guardar en PDF» imprime solo el CV, en A4.
 
 ## Publicar
 
