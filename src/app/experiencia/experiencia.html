@@ -1,7 +1,6 @@
 <img [src]="perfil.foto" [alt]="'Foto de ' + perfil.nombre" width="400" height="400" />
 
 <div>
-  <h2>Experiencia</h2>
   <ul>
     @for (t of perfil.experiencia; track t.lugar) {
       <li>

@@ -1,33 +1,21 @@
 article {
-  /* La columna de la imagen llega al borde de la pantalla, pero su contenido respeta el margen. */
-  --imagen: calc(var(--margen) + (100% - 2 * var(--margen)) * 7 / 12);
-  --aire: clamp(20px, 4vw, 64px);
   display: grid;
-  grid-template-columns: var(--imagen) minmax(0, 1fr);
-  align-items: stretch;
-  background: var(--papel);
-  scroll-margin-top: 56px;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: clamp(20px, 3vw, 48px);
+  align-items: center;
+  margin-bottom: clamp(36px, 6vw, 88px);
+  padding: clamp(16px, 2.6vw, 40px);
+  scroll-margin-top: 92px;
 
-  &:nth-child(even) { grid-template-columns: minmax(0, 1fr) var(--imagen); }
-  &:nth-child(even) .muestra { order: 2; padding-inline: var(--aire) var(--margen); }
-  &:nth-child(even) .texto { padding-inline: var(--margen) var(--aire); }
-}
-
-.muestra {
-  display: grid;
-  align-content: center;
-  padding: var(--aire) var(--aire) var(--aire) var(--margen);
-  background: var(--fondo);
-}
-
-.texto {
-  align-self: center;
-  padding: var(--aire) var(--margen) var(--aire) var(--aire);
+  &:last-child { margin-bottom: 0; }
+  &:nth-child(even) { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+  &:nth-child(even) .muestra { order: 2; }
 }
 
 h3 {
   margin: 0;
-  font: 700 clamp(28px, 3.2vw, 40px) / 1.05 var(--titulos);
+  font: 800 clamp(29px, 3.4vw, 48px) / 1 var(--titulos);
+  font-stretch: 112%;
 }
 
 .dato { margin: 6px 0 16px; color: var(--suave); }
@@ -72,6 +60,4 @@ h3 {
 @media (max-width: 860px) {
   article, article:nth-child(even) { grid-template-columns: minmax(0, 1fr); }
   article:nth-child(even) .muestra { order: 0; }
-  .muestra, article:nth-child(even) .muestra { padding: 24px var(--margen); }
-  .texto, article:nth-child(even) .texto { padding: 26px var(--margen) 48px; }
 }

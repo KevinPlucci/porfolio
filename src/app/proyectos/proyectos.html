@@ -1,5 +1,5 @@
 @for (p of proyectos; track p.id) {
-  <article [id]="p.id" [style.--fondo]="p.fondo">
+  <article class="modulo" [id]="p.id">
     <div class="muestra">
       @if (p.capturas.length) {
         <app-capturas [capturas]="p.capturas" [nombre]="p.nombre" [movil]="!!p.movil" />

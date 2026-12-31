@@ -6,7 +6,7 @@
   scroll-snap-type: x mandatory;
   scroll-behavior: smooth;
   scrollbar-width: none;
-  border-radius: 8px;
+  border-radius: 10px;
 
   button {
     flex: 0 0 100%;
@@ -72,7 +72,6 @@ dialog {
 }
 
 @media (max-width: 520px) {
-  :host(.movil) .tira { margin-right: calc(var(--margen) * -1); }
   :host(.movil) .tira button { flex: 0 0 62%; }
 }
 

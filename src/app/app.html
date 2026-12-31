@@ -9,8 +9,8 @@
 
 <main>
   <section class="inicio" id="inicio">
+    <h1>{{ perfil.nombre }}</h1>
     <div class="presentacion">
-      <h1>{{ perfil.nombre }}</h1>
       <p class="rol">{{ perfil.rol }}</p>
       <p>
         Soy Técnico Universitario en Programación, recibido en la UTN Avellaneda, y técnico electrónico del
@@ -26,20 +26,24 @@
     <app-placa id="placa" />
   </section>
 
+  <div class="circuito">
+    <div class="linea" aria-hidden="true"><i></i></div>
   <section id="proyectos" class="proyectos">
     <h2>Proyectos</h2>
     <app-proyectos />
   </section>
 
-  <section id="mas" class="banda">
+  <section id="mas">
     <h2>Más trabajos</h2>
     <p class="intro">Trabajos de la facultad, cursos y herramientas propias desde 2021.</p>
-    <app-archivo />
+    <app-archivo class="modulo" />
   </section>
 
-  <section id="experiencia" class="banda hoja">
-    <app-experiencia />
+  <section id="experiencia">
+    <h2>Experiencia</h2>
+    <app-experiencia class="modulo" />
   </section>
+  </div>
 </main>
 
 <footer id="contacto">

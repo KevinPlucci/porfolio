@@ -1,3 +1,5 @@
+:host { display: block; padding: clamp(16px, 2.6vw, 40px); }
+
 .filtros {
   display: flex;
   flex-wrap: wrap;
@@ -9,7 +11,7 @@
     max-width: 380px;
     min-height: 44px;
     padding: 0 14px;
-    border: 2px solid var(--tinta);
+    border: 2px solid var(--linea);
     border-radius: 6px;
     background: var(--papel);
     color: var(--tinta);
@@ -30,7 +32,7 @@ button {
   font-weight: 600;
   cursor: pointer;
 
-  &[aria-pressed='true'] { background: var(--tinta); color: var(--papel); }
+  &[aria-pressed='true'] { background: var(--oro); color: #3a0d15; }
 }
 
 ul { margin: 0; padding: 0; list-style: none; }
@@ -42,6 +44,9 @@ li {
   align-items: baseline;
   padding-block: 14px;
   border-top: 1px solid var(--linea);
+  transition: padding 0.25s;
+
+  &:hover { padding-left: 12px; h3 { color: var(--oro); } }
 }
 
 h3 { margin: 0; font: 700 20px/1.2 var(--titulos); }

@@ -2,6 +2,15 @@
   display: block;
 }
 
+/* En escritorio la placa flota inclinada y se endereza cuando alguien se acerca a usarla. */
+@media (min-width: 1041px) and (hover: hover) and (prefers-reduced-motion: no-preference) {
+  :host { perspective: 1500px; }
+  .placa { transform: rotateX(16deg) rotateY(-17deg) rotateZ(3deg) scale(0.95); transform-style: preserve-3d; transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .procesador { transform: translateZ(34px); }
+  .chips { transform: translateZ(20px); }
+  :host(:hover) .placa, :host(:focus-within) .placa { transform: none; }
+}
+
 .placa {
   position: relative;
   display: grid;
@@ -11,8 +20,8 @@
   background: linear-gradient(160deg, var(--placa-luz), var(--placa));
   box-shadow:
     inset 0 0 0 1px rgb(255 255 255 / 0.16),
-    0 6px 0 var(--placa-canto),
-    0 26px 40px -18px rgb(40 0 8 / 0.55);
+    0 10px 0 var(--placa-canto),
+    0 50px 70px -24px rgb(40 0 8 / 0.75);
 }
 
 /* Agujeros de montaje: anillo de cobre dorado y, adentro, el fondo que se ve a través. */
