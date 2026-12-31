@@ -1,0 +1,66 @@
+nav {
+  position: sticky;
+  z-index: 5;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding-inline: var(--margen);
+  background: var(--campo);
+  color: #fff;
+
+  div { display: flex; gap: clamp(14px, 2.4vw, 32px); overflow-x: auto; scrollbar-width: none; }
+  a { flex: none; padding-block: 14px; color: inherit; font-weight: 600; text-decoration: none; }
+  a:hover { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 2px; }
+  .marca { font-family: var(--titulos); font-weight: 700; }
+}
+
+.inicio {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
+  gap: clamp(28px, 4vw, 72px);
+  align-items: center;
+  padding: clamp(24px, 4vw, 56px) var(--margen) clamp(32px, 4vw, 56px);
+  background: var(--campo);
+  color: #fff;
+}
+
+h1 { margin: 0; font: 800 clamp(46px, 6.4vw, 92px) / 0.94 var(--titulos); font-stretch: 85%; }
+.rol { margin: 16px 0; font: 600 clamp(20px, 2vw, 26px) / 1.2 var(--titulos); }
+.presentacion p { max-width: 46ch; }
+.acciones { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+
+app-placa { scroll-margin-top: 76px; }
+
+.proyectos h2 { margin: 0; padding: clamp(40px, 5vw, 72px) var(--margen) 24px; }
+.banda { padding: clamp(48px, 6vw, 96px) var(--margen); }
+.banda > h2 { margin: 0 0 6px; }
+.intro { margin: 0 0 26px; color: var(--suave); }
+.hoja { background: var(--tenue); }
+
+footer {
+  padding: clamp(48px, 7vw, 104px) var(--margen) 40px;
+  background: var(--campo);
+  color: #fff;
+
+  h2 { margin: 0; }
+  .correo { margin: 10px 0 0; font: 600 clamp(20px, 3.4vw, 40px) / 1.2 var(--titulos); overflow-wrap: anywhere; }
+  .cierre { margin: 64px 0 0; }
+}
+
+@media (max-width: 1040px) {
+  .inicio { grid-template-columns: minmax(0, 1fr); }
+  .presentacion p { max-width: 62ch; }
+}
+
+@media (max-width: 620px) {
+  nav .marca { display: none; }
+  nav div { justify-content: space-between; width: 100%; }
+}
+
+/* Al imprimir sale solo el CV. */
+@media print {
+  nav, footer, .inicio, .proyectos, #mas { display: none; }
+  .hoja { padding: 0; background: none; }
+}

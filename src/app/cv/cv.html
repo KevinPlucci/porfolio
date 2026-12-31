@@ -1,0 +1,104 @@
+<ng-template #hito let-h>
+  <div class="hito">
+    <h4>{{ h.titulo }}</h4>
+    <p class="lugar">{{ h.lugar }}{{ h.periodo ? ', ' + h.periodo : '' }}</p>
+    @if (h.detalle?.length === 1) {
+      <p>{{ h.detalle[0] }}</p>
+    } @else if (h.detalle) {
+      <ul>
+        @for (d of h.detalle; track d) {
+          <li>{{ d }}</li>
+        }
+      </ul>
+    }
+  </div>
+</ng-template>
+
+<header>
+  @if (perfil.foto) {
+    <img [src]="perfil.foto" [alt]="'Foto de ' + perfil.nombre" width="400" height="400" />
+  }
+  <div>
+    <h2>{{ perfil.nombre }}</h2>
+    <p>{{ perfil.rol }}</p>
+    <p class="contacto">
+      <span>{{ perfil.ubicacion }}</span>
+      <a [href]="'mailto:' + perfil.email">{{ perfil.email }}</a>
+      <a [href]="perfil.linkedin" target="_blank" rel="noopener">{{ sinProtocolo(perfil.linkedin) }}</a>
+      <a [href]="perfil.github" target="_blank" rel="noopener">{{ sinProtocolo(perfil.github) }}</a>
+    </p>
+  </div>
+  @if (perfil.cvPdf) {
+    <a class="boton no-imprimir" [href]="perfil.cvPdf" download>Descargar en PDF</a>
+  } @else if (sePuedeImprimir) {
+    <button class="boton no-imprimir" type="button" (click)="imprimir()">Guardar en PDF</button>
+  }
+</header>
+
+<div class="columnas">
+  <div>
+    <section>
+      <h3>Perfil</h3>
+      <p>{{ perfil.resumen }}</p>
+    </section>
+
+    @if (perfil.experiencia.length) {
+      <section>
+        <h3>Experiencia laboral</h3>
+        @for (h of perfil.experiencia; track h.titulo + h.lugar) {
+          <ng-container [ngTemplateOutlet]="hito" [ngTemplateOutletContext]="{ $implicit: h }" />
+        }
+      </section>
+    }
+
+    @if (perfil.proyectos.length) {
+      <section>
+        <h3>Proyectos</h3>
+        @for (h of perfil.proyectos; track h.titulo) {
+          <ng-container [ngTemplateOutlet]="hito" [ngTemplateOutletContext]="{ $implicit: h }" />
+        }
+      </section>
+    }
+  </div>
+
+  <div>
+    <section>
+      <h3>Educación</h3>
+      @for (h of perfil.formacion; track h.titulo) {
+        <ng-container [ngTemplateOutlet]="hito" [ngTemplateOutletContext]="{ $implicit: h }" />
+      }
+    </section>
+
+    @if (perfil.cursos.length) {
+      <section>
+        <h3>Cursos</h3>
+        @for (h of perfil.cursos; track h.titulo) {
+          <ng-container [ngTemplateOutlet]="hito" [ngTemplateOutletContext]="{ $implicit: h }" />
+        }
+      </section>
+    }
+
+    <section>
+      <h3>Habilidades</h3>
+      @for (g of perfil.habilidades; track g.area) {
+        <p class="renglon"><b>{{ g.area }}</b><br />{{ g.items.join(', ') }}</p>
+      }
+    </section>
+
+    <section>
+      <h3>Idiomas</h3>
+      @for (i of perfil.idiomas; track i.idioma) {
+        <p class="renglon"><b>{{ i.idioma }}</b> {{ i.nivel.toLowerCase() }}</p>
+      }
+    </section>
+
+    @if (perfil.formaDeTrabajo.length) {
+      <section>
+        <h3>Forma de trabajo</h3>
+        @for (f of perfil.formaDeTrabajo; track f.titulo) {
+          <p class="renglon"><b>{{ f.titulo }}</b><br />{{ f.texto }}</p>
+        }
+      </section>
+    }
+  </div>
+</div>

@@ -1,0 +1,56 @@
+@for (p of proyectos; track p.id) {
+  <article [id]="p.id" [style.--fondo]="p.fondo">
+    <div class="muestra">
+      @if (p.capturas.length) {
+        <app-capturas [capturas]="p.capturas" [nombre]="p.nombre" [movil]="!!p.movil" />
+      } @else {
+        <div class="preguntas">
+          <p>Las cuatro preguntas que responde</p>
+          <ul>
+            <li>Qué falta migrar</li>
+            <li>En qué orden conviene hacerlo</li>
+            <li>A quién hay que pedírselo</li>
+            <li>A quién afecta tocar cada cosa</li>
+          </ul>
+        </div>
+      }
+    </div>
+
+    <div class="texto">
+      <h3>{{ p.nombre }}</h3>
+      <p class="dato">{{ p.anio }}{{ p.nota ? ', ' + p.nota.charAt(0).toLowerCase() + p.nota.slice(1) : '' }}</p>
+      <p>{{ p.bajada }}</p>
+      <ul class="puntos">
+        @for (punto of p.puntos; track punto) {
+          <li>{{ punto }}</li>
+        }
+      </ul>
+      <p class="stack">
+        @for (t of p.tecnologias; track t) {
+          <a
+            href="#placa"
+            (click)="senal.elegir({ clase: 'tecnologia', id: t })"
+            [title]="'Ver ' + nombre(t) + ' en la placa'"
+            >{{ nombre(t) }}</a
+          >
+        }
+        @for (t of p.ademas; track t) {
+          <span>{{ t }}</span>
+        }
+      </p>
+      @if (tieneEnlaces(p)) {
+        <p class="enlaces">
+          @if (p.demo) {
+            <a class="boton" [href]="p.demo" target="_blank" rel="noopener">Abrir la demo</a>
+          }
+          @if (p.apk) {
+            <a class="boton" [href]="p.apk" target="_blank" rel="noopener">Descargar para Android</a>
+          }
+          @if (p.repo) {
+            <a class="boton borde" [href]="p.repo" target="_blank" rel="noopener">Ver el código</a>
+          }
+        </p>
+      }
+    </div>
+  </article>
+}

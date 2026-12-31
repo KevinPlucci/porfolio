@@ -1,0 +1,80 @@
+import { TestBed } from '@angular/core/testing';
+import { existsSync } from 'node:fs';
+import { App } from './app';
+import { PROYECTOS } from './datos/proyectos';
+import { Senal } from './nucleo/senal';
+
+describe('Portfolio', () => {
+  beforeEach(() => {
+    vi.stubGlobal('ResizeObserver', class { observe() {} disconnect() {} });
+  });
+
+  async function montar() {
+    const f = TestBed.createComponent(App);
+    await f.whenStable();
+    return { f, el: f.nativeElement as HTMLElement };
+  }
+
+  it('muestra todos los proyectos y cada chip tiene su sección', async () => {
+    const { el } = await montar();
+    for (const p of PROYECTOS) {
+      expect(el.querySelector(`#chip-${p.id}`)).toBeTruthy();
+      expect(el.querySelector(`article#${p.id}`)?.textContent).toContain(p.nombre);
+    }
+  });
+
+  it('las capturas declaradas existen', () => {
+    for (const c of PROYECTOS.flatMap((p) => p.capturas)) {
+      expect(existsSync(`public/img/${c.archivo}.webp`), c.archivo).toBe(true);
+    }
+  });
+
+  it('al tocar una tecnología enciende solo los proyectos que la usan', async () => {
+    const { f, el } = await montar();
+    el.querySelector<HTMLButtonElement>('#tec-mongodb')!.click();
+    await f.whenStable();
+    const vivos = [...el.querySelectorAll('.chips .encendido')].map((b) => b.id);
+    expect(vivos).toEqual(['chip-vestuario']);
+    expect(el.querySelector('.lectura')?.textContent).toContain('Vestuario');
+  });
+
+  it('al tocar un proyecto enciende sus tecnologías', () => {
+    const senal = TestBed.inject(Senal);
+    senal.elegir({ clase: 'proyecto', id: 'clinica-online' });
+    expect([...senal.tecnologiasEncendidas()]).toEqual(['angular', 'firebase']);
+    expect(senal.pistaEncendida('firebase', 'sala-de-juegos')).toBe(false);
+  });
+
+  it('busca sin importar tildes ni mayúsculas', async () => {
+    const { f, el } = await montar();
+    const input = el.querySelector<HTMLInputElement>('#buscar')!;
+    input.value = 'POKEMON';
+    input.dispatchEvent(new Event('input'));
+    await f.whenStable();
+    expect(el.querySelectorAll('app-archivo li').length).toBe(1);
+  });
+
+  it('arranca con el título encendido y alimenta solo los proyectos de la carrera', async () => {
+    const { el } = await montar();
+    expect(el.querySelector('#titulo')?.getAttribute('aria-pressed')).toBe('true');
+    const vivos = [...el.querySelectorAll('.chips .encendido')].map((b) => b.id);
+    expect(vivos).toEqual(['chip-cine-avenida', 'chip-vestuario', 'chip-cyberia']);
+    expect(el.querySelectorAll('.riel .viva').length).toBe(3);
+  });
+
+  it('una tecnología no enciende el riel del título', () => {
+    const senal = TestBed.inject(Senal);
+    senal.elegir({ clase: 'tecnologia', id: 'angular' });
+    expect(senal.tituloEncendido()).toBe(false);
+    senal.elegir({ clase: 'proyecto', id: 'cyberia' });
+    expect(senal.tituloEncendido()).toBe(true);
+  });
+
+  it('el CV abre con el título universitario y no publica el teléfono', async () => {
+    const { el } = await montar();
+    const cv = el.querySelector('app-cv')!.textContent!;
+    expect(cv.indexOf('Técnico Universitario')).toBeLessThan(cv.indexOf('Técnico electrónico'));
+    expect(cv).toContain('Experiencia laboral');
+    expect(cv).not.toMatch(/\+54/);
+  });
+});

@@ -1,0 +1,81 @@
+:host { display: block; }
+
+.tira {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  border-radius: 8px;
+
+  button {
+    flex: 0 0 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    scroll-snap-align: start;
+    cursor: zoom-in;
+  }
+
+  img { display: block; width: 100%; height: auto; aspect-ratio: 1280 / 800; object-fit: cover; }
+}
+
+:host(.movil) .tira {
+  gap: 14px;
+  border-radius: 0;
+
+  button { flex: 1 0 150px; }
+  img { height: auto; aspect-ratio: 480 / 1046; border-radius: 14px; }
+}
+
+.pie {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 44px;
+  margin-top: 10px;
+  color: #fff;
+  font-size: 15px;
+}
+
+.flechas { display: flex; flex: none; align-items: center; gap: 4px; font-variant-numeric: tabular-nums; }
+
+.flechas button {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+
+  &:hover { background: rgb(255 255 255 / 0.18); }
+}
+
+button:focus-visible { outline: 3px solid var(--oro); outline-offset: -3px; }
+
+svg { width: 24px; fill: none; stroke: currentColor; stroke-width: 2.4; }
+
+dialog {
+  max-width: min(1240px, 96vw);
+  max-height: 96dvh;
+  padding: 0;
+  border: 0;
+  background: none;
+  overflow: visible;
+
+  > img { display: block; max-width: 100%; max-height: calc(96dvh - 60px); margin-inline: auto; border-radius: 8px; }
+  &::backdrop { background: rgb(16 8 10 / 0.92); }
+}
+
+@media (max-width: 520px) {
+  :host(.movil) .tira { margin-right: calc(var(--margen) * -1); }
+  :host(.movil) .tira button { flex: 0 0 62%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tira { scroll-behavior: auto; }
+}

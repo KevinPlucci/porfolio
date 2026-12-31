@@ -1,0 +1,41 @@
+<div class="filtros">
+  <input
+    id="buscar"
+    type="search"
+    placeholder="Buscar por nombre o tecnología"
+    aria-label="Buscar en los demás proyectos"
+    [value]="busqueda()"
+    (input)="busqueda.set($any($event.target).value)"
+  />
+  <div role="group" aria-label="Filtrar por categoría">
+    @for (c of categorias; track c) {
+      <button type="button" [attr.aria-pressed]="categoria() === c" (click)="categoria.set(c)">{{ c }}</button>
+    }
+  </div>
+</div>
+
+<ul>
+  @for (t of visibles(); track t.nombre) {
+    <li>
+      <span class="anio">{{ t.anio }}</span>
+      <div>
+        <h3>{{ t.nombre }}</h3>
+        <p>{{ t.detalle }}</p>
+      </div>
+      <span class="stack">{{ t.stack.join(', ') }}</span>
+      <span class="enlaces">
+        @if (t.demo) {
+          <a [href]="t.demo" target="_blank" rel="noopener" [attr.aria-label]="'Demo de ' + t.nombre">Demo</a>
+        }
+        @if (t.repo) {
+          <a [href]="t.repo" target="_blank" rel="noopener" [attr.aria-label]="'Código de ' + t.nombre">Código</a>
+        }
+      </span>
+    </li>
+  } @empty {
+    <li class="vacio">
+      Nada coincide con esa búsqueda.
+      <button type="button" (click)="limpiar()">Ver todos</button>
+    </li>
+  }
+</ul>

@@ -1,0 +1,87 @@
+<div class="placa" [style.--alto.px]="alto" [style.--salto.px]="salto" [style.--riel.px]="anchoRiel">
+  <span class="agujero a"></span><span class="agujero b"></span>
+  <span class="agujero c"></span><span class="agujero d"></span>
+
+  <button
+    type="button"
+    class="procesador"
+    id="titulo"
+    [class.encendido]="senal.tituloEncendido()"
+    [attr.aria-pressed]="senal.elegido().clase === 'titulo'"
+    (click)="senal.elegir({ clase: 'titulo', id: titulo.id })"
+    (pointerenter)="apuntar($event, { clase: 'titulo', id: titulo.id })"
+    (pointerleave)="senal.previsualizar(null)"
+  >
+    <span class="tapa">
+      <b>{{ titulo.nombre }}</b>
+      <span>{{ titulo.institucion }}, {{ titulo.anio }}</span>
+    </span>
+  </button>
+
+  <div class="contactos" role="group" aria-label="Tecnologías" (pointerleave)="senal.previsualizar(null)">
+    @for (t of tecnologias; track t.id) {
+      <button
+        type="button"
+        [id]="'tec-' + t.id"
+        [class.encendido]="senal.tecnologiasEncendidas().has(t.id)"
+        [attr.aria-pressed]="senal.elegido().id === t.id"
+        (click)="senal.elegir({ clase: 'tecnologia', id: t.id })"
+        (pointerenter)="apuntar($event, { clase: 'tecnologia', id: t.id })"
+      >
+        <span>{{ t.nombre }}</span><i></i>
+      </button>
+    }
+  </div>
+
+  <div class="canal" #canal>
+    <svg [attr.viewBox]="'0 0 ' + (ancho() || 1) + ' ' + alto" aria-hidden="true">
+      @for (p of pistas(); track p.tecnologia + p.proyecto) {
+        <path class="pista" [attr.d]="p.trazo" />
+        <circle class="via" [attr.cx]="p.via.x" [attr.cy]="p.via.y" r="2.6" />
+      }
+      @for (p of encendidas(); track p.tecnologia + p.proyecto) {
+        <path class="pista viva" [attr.d]="p.trazo" />
+        <path class="pista pulso" [attr.d]="p.trazo" pathLength="100" />
+      }
+      @for (p of pistas(); track p.tecnologia + p.proyecto) {
+        <rect class="pata" [attr.x]="ancho() - 9" [attr.y]="p.pata - 2" width="9" height="4" />
+      }
+    </svg>
+  </div>
+
+  <div class="chips" role="group" aria-label="Proyectos" (pointerleave)="senal.previsualizar(null)">
+    @for (p of proyectos; track p.id) {
+      <button
+        type="button"
+        [id]="'chip-' + p.id"
+        [class.encendido]="senal.proyectosEncendidos().has(p.id)"
+        [attr.aria-pressed]="senal.elegido().id === p.id"
+        (click)="senal.elegir({ clase: 'proyecto', id: p.id })"
+        (pointerenter)="apuntar($event, { clase: 'proyecto', id: p.id })"
+      >
+        <b>{{ p.nombre }}</b><small>{{ p.tipo }}</small><i></i>
+      </button>
+    }
+  </div>
+
+  <svg class="riel" [attr.viewBox]="'0 0 ' + anchoRiel + ' ' + (alto + salto)" aria-hidden="true">
+    @for (r of riel; track r.proyecto) {
+      <path [attr.d]="r.trazo" />
+    }
+    @for (r of riel; track r.proyecto) {
+      @if (senal.rielEncendido(r.de)) {
+        <path class="viva" [attr.d]="r.trazo" />
+        <path class="pulso" [attr.d]="r.trazo" pathLength="100" />
+      }
+    }
+  </svg>
+</div>
+
+@if (lectura(); as l) {
+  <p class="lectura" aria-live="polite">
+    <b>{{ l.titulo }}</b> {{ l.texto }}
+    @if (l.enlace) {
+      <a [href]="'#' + l.enlace">Ver el proyecto</a>
+    }
+  </p>
+}

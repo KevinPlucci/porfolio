@@ -1,0 +1,56 @@
+<div class="tira" #tira (scroll)="alDesplazar()">
+  @for (c of capturas(); track c.archivo; let i = $index) {
+    <button type="button" (click)="ampliar(i)" [attr.aria-label]="'Ampliar: ' + c.pie">
+      <img
+        [src]="'img/' + c.archivo + '.webp'"
+        [alt]="nombre() + ': ' + c.pie"
+        [width]="movil() ? 480 : 1280"
+        [height]="movil() ? 1046 : 800"
+        loading="lazy"
+      />
+    </button>
+  }
+</div>
+
+@if (!movil()) {
+  <div class="pie">
+    <span>{{ ampliada().pie }}</span>
+    @if (capturas().length > 1) {
+      <span class="flechas">
+        <button type="button" (click)="mover(-1)" [attr.aria-label]="'Captura anterior de ' + nombre()">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+        </button>
+        {{ actual() + 1 }} de {{ capturas().length }}
+        <button type="button" (click)="mover(1)" [attr.aria-label]="'Captura siguiente de ' + nombre()">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+        </button>
+      </span>
+    }
+  </div>
+}
+
+<dialog
+  #visor
+  [attr.aria-label]="'Capturas de ' + nombre()"
+  (click)="tocarVisor($event)"
+  (keydown.arrowleft)="mover(-1)"
+  (keydown.arrowright)="mover(1)"
+>
+  <img [src]="'img/' + ampliada().archivo + '.webp'" [alt]="nombre() + ': ' + ampliada().pie" loading="lazy" />
+  <div class="pie">
+    <span>{{ ampliada().pie }}</span>
+    <span class="flechas">
+      @if (capturas().length > 1) {
+        <button type="button" (click)="mover(-1)" aria-label="Anterior">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+        </button>
+        <button type="button" (click)="mover(1)" aria-label="Siguiente">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+        </button>
+      }
+      <button type="button" (click)="cerrar()" aria-label="Cerrar">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+      </button>
+    </span>
+  </div>
+</dialog>
