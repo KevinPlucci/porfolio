@@ -36,7 +36,7 @@ sacar suele valer más que agregar.
 ## Decisiones ya tomadas (no las vuelvas a proponer)
 
 - La placa de circuito bordó (rojo apagado, no intenso), con el título de la UTN como procesador, es la identidad del sitio.
-- Un solo tema, oscuro: portada y contacto en bordó, el resto gris grafito azulado. El usuario ya descartó fondos blancos, rosados y casi negros.
+- Todo el sitio es una sola placa en bordó, con dorado para botones y detalles: nombre a todo el ancho, placa inclinada en 3D, línea de corriente que se enciende con el scroll y proyectos como tarjetas que se enchufan. El usuario ya descartó fondos blancos, rosados, grises y casi negros.
 - KM-Masters queda como está: sin capturas y sin más detalle.
 - El detalle del CV vive solo en el PDF. La página no lo repite.
 - No se publica el teléfono.
