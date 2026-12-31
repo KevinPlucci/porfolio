@@ -32,3 +32,4 @@ npm run build                  # dist/portfolio/browser
 Está en Cloudflare: <https://porfolio.pluccikevin7.workers.dev>. Cada push a `master` lo actualiza.
 Comando de build: `npm run build`. Comando de deploy: `npx wrangler deploy`. La carpeta que se publica está
 en `wrangler.jsonc`.
+Si un push no se publica, revisar en GitHub que la app de Cloudflare tenga acceso a este repo.
