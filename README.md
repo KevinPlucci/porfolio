@@ -1,5 +1,7 @@
 # Portfolio de Kevin Plucci
 
+**Sitio:** <https://porfolio.pluccikevin7.workers.dev>
+
 Portfolio en una sola página, con el CV para descargar. La portada es una placa de circuito: el título universitario es el
 procesador, cada chip es un proyecto y cada pista, una tecnología que usa.
 
@@ -27,5 +29,6 @@ npm run build                  # dist/portfolio/browser
 
 ## Publicar
 
-Es un sitio estático: sirve Cloudflare Pages, Vercel o Firebase Hosting.
-Comando de build: `npm run build`. Carpeta de salida: `dist/portfolio/browser`.
+Está en Cloudflare: <https://porfolio.pluccikevin7.workers.dev>. Cada push a `master` lo actualiza.
+Comando de build: `npm run build`. Comando de deploy: `npx wrangler deploy`. La carpeta que se publica está
+en `wrangler.jsonc`.
