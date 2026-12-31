@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { Archivo } from './archivo/archivo';
-import { ENLACE_CV, PERFIL } from './datos/perfil';
+import { DESCARGA_CV, PERFIL } from './datos/perfil';
 import { Experiencia } from './experiencia/experiencia';
 import { Placa } from './placa/placa';
 import { Proyectos } from './proyectos/proyectos';
@@ -14,7 +14,7 @@ import { Proyectos } from './proyectos/proyectos';
 })
 export class App {
   protected readonly perfil = PERFIL;
-  protected readonly enlaceCv = ENLACE_CV;
+  protected readonly cv = DESCARGA_CV;
   protected readonly secciones = [
     { id: 'proyectos', nombre: 'Proyectos' },
     { id: 'mas', nombre: 'Más trabajos' },

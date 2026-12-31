@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { ENLACE_CV, PERFIL } from '../datos/perfil';
+import { DESCARGA_CV, PERFIL } from '../datos/perfil';
 
 @Component({
   selector: 'app-experiencia',
@@ -9,5 +9,5 @@ import { ENLACE_CV, PERFIL } from '../datos/perfil';
 })
 export class Experiencia {
   protected readonly perfil = PERFIL;
-  protected readonly enlaceCv = ENLACE_CV;
+  protected readonly cv = DESCARGA_CV;
 }

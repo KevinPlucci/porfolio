@@ -1,7 +1,7 @@
 /** Datos personales. El detalle completo está en el PDF; acá va solo lo que muestra la página. */
 export const PERFIL = {
   nombre: 'Kevin Plucci',
-  rol: 'Analista Programador, QA Calidad y Desarrollador Full Stack',
+  rol: 'Desarrollador Full Stack | TypeScript, Angular, NestJS, PostgreSQL',
   ubicacion: 'Lanús, Buenos Aires',
   email: 'pluccikevin7@gmail.com',
   linkedin: 'https://www.linkedin.com/in/kevinplucci/',
@@ -24,8 +24,15 @@ export const PERFIL = {
   ],
 } as const;
 
-/** Dentro de un marco ajeno (una vista previa) no se puede descargar: ahí se abre el PDF en GitHub. */
-export const ENLACE_CV =
+/**
+ * Atributos del botón de descarga. Dentro de un marco ajeno (la vista previa de Claude) el navegador
+ * bloquea `download`: ahí se usa la copia de GitHub, que llega como descarga y no abre el repo.
+ */
+export const DESCARGA_CV =
   window.self === window.top
-    ? PERFIL.cvPdf
-    : `${PERFIL.github}/porfolio/blob/master/public/${PERFIL.cvPdf}`;
+    ? { href: PERFIL.cvPdf, download: PERFIL.cvPdf, target: null }
+    : {
+        href: `https://raw.githubusercontent.com/KevinPlucci/porfolio/master/public/${PERFIL.cvPdf}`,
+        download: null,
+        target: '_blank',
+      };

@@ -11,5 +11,5 @@
       </li>
     }
   </ul>
-  <a class="boton" [href]="enlaceCv" target="_blank" rel="noopener" download>Descargar CV en PDF</a>
+  <a class="boton" [href]="cv.href" [attr.download]="cv.download" [attr.target]="cv.target" rel="noopener">Descargar CV en PDF</a>
 </div>
