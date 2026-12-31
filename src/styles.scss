@@ -14,30 +14,28 @@
 }
 
 :root {
-  color-scheme: light dark;
+  color-scheme: dark;
   --titulos: 'Saira', 'Arial Narrow', sans-serif;
   --texto: 'Figtree', system-ui, sans-serif;
   --margen: max(20px, calc((100vw - 1320px) / 2));
 
-  --campo: light-dark(#93303f, #5a1c27);
-  --placa: light-dark(#6d1f2c, #421219);
-  --placa-luz: light-dark(#7f2937, #521a24);
-  --placa-canto: light-dark(#451019, #280a0f);
-  --pista: light-dark(#b5606c, #7d3a45);
+  --campo: #93303f;
+  --placa: #6d1f2c;
+  --placa-luz: #7f2937;
+  --placa-canto: #451019;
+  --pista: #b5606c;
   --oro: #f0c869;
 
-  --papel: light-dark(#efe3df, #171012);
+  --papel: #1f1a1b;
   /* El «blanco» del sitio: texto y botones sobre bordó. */
-  --claro: #f4e8e4;
-  --tinta: light-dark(#1d1214, #f6eeef);
-  --suave: light-dark(#5c4a4e, #b9a8ac);
-  --tenue: light-dark(#e4d4cf, #221719);
-  --linea: light-dark(#cbb5b0, #3a2a2e);
-  --acento: light-dark(#93303f, #e58a96);
+  --claro: #f0eeea;
+  --tinta: #f0eeea;
+  --suave: #b9adaf;
+  --tenue: #2a2324;
+  --linea: #453a3c;
+  --acento: #e58a96;
 }
 
-:root[data-theme='light'] { color-scheme: light; }
-:root[data-theme='dark'] { color-scheme: dark; }
 
 *, *::before, *::after { box-sizing: border-box; min-width: 0; }
 

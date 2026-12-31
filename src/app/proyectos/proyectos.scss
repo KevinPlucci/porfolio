@@ -1,26 +1,28 @@
 article {
+  /* La columna de la imagen llega al borde de la pantalla, pero su contenido respeta el margen. */
+  --imagen: calc(var(--margen) + (100% - 2 * var(--margen)) * 7 / 12);
+  --aire: clamp(20px, 4vw, 64px);
   display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  grid-template-columns: var(--imagen) minmax(0, 1fr);
   align-items: stretch;
   background: var(--papel);
   scroll-margin-top: 56px;
 
-  &:nth-child(even) { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
-  &:nth-child(even) .muestra { order: 2; }
-  &:nth-child(even) .texto { justify-self: end; }
+  &:nth-child(even) { grid-template-columns: minmax(0, 1fr) var(--imagen); }
+  &:nth-child(even) .muestra { order: 2; padding-inline: var(--aire) var(--margen); }
+  &:nth-child(even) .texto { padding-inline: var(--margen) var(--aire); }
 }
 
 .muestra {
   display: grid;
   align-content: center;
-  padding: clamp(20px, 4vw, 64px);
+  padding: var(--aire) var(--aire) var(--aire) var(--margen);
   background: var(--fondo);
 }
 
 .texto {
   align-self: center;
-  max-width: 620px;
-  padding: clamp(28px, 4vw, 64px);
+  padding: var(--aire) var(--margen) var(--aire) var(--aire);
 }
 
 h3 {
@@ -70,6 +72,6 @@ h3 {
 @media (max-width: 860px) {
   article, article:nth-child(even) { grid-template-columns: minmax(0, 1fr); }
   article:nth-child(even) .muestra { order: 0; }
-  .texto, article:nth-child(even) .texto { justify-self: stretch; max-width: none; padding: 26px var(--margen) 48px; }
-  .muestra { padding: 24px var(--margen); }
+  .muestra, article:nth-child(even) .muestra { padding: 24px var(--margen); }
+  .texto, article:nth-child(even) .texto { padding: 26px var(--margen) 48px; }
 }

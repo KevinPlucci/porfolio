@@ -13,7 +13,7 @@ idea van en una carpeta temporal fuera del repo.
 ## Todos los días: control rápido
 
 1. `npm ci` si falta `node_modules`; después `npx ng test --watch=false` y `npx ng build`.
-2. Abrí `dist/portfolio/browser` con Playwright a 1366 px y 390 px, en tema claro y oscuro. Buscá errores de
+2. Abrí `dist/portfolio/browser` con Playwright a 1366 px y 390 px. Buscá errores de
    consola, desbordes horizontales y textos cortados. Mirá las capturas.
 3. Verificá que respondan los enlaces de `src/app/datos/`, las demos incluidas. Un 200 no alcanza: la página
    tiene que cargar datos. LinkedIn bloquea estos pedidos; no lo cuentes como caído.
@@ -36,7 +36,7 @@ sacar suele valer más que agregar.
 ## Decisiones ya tomadas (no las vuelvas a proponer)
 
 - La placa de circuito bordó (rojo apagado, no intenso), con el título de la UTN como procesador, es la identidad del sitio.
-- Sin blanco puro: los fondos claros y los textos sobre bordó van en tonos rosados suaves.
+- Un solo tema, oscuro: portada y contacto en bordó, el resto casi negro. Sin fondos blancos ni rosados.
 - KM-Masters queda como está: sin capturas y sin más detalle.
 - El detalle del CV vive solo en el PDF. La página no lo repite.
 - No se publica el teléfono.
