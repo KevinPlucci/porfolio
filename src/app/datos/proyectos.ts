@@ -42,6 +42,8 @@ export interface Proyecto {
   /** Color de fondo de las capturas: el propio de cada app. */
   fondo: string;
   capturas: Captura[];
+  /** Qué responde la app: ocupa el lugar de las capturas cuando no hay. */
+  preguntas?: { titulo: string; lista: string[] };
   /** Capturas de teléfono: se muestran varias juntas. */
   movil?: boolean;
   demo?: string;
@@ -199,6 +201,15 @@ export const PROYECTOS: Proyecto[] = [
     ademas: ['TypeORM', 'Tailwind CSS'],
     fondo: '#1f3a5f',
     capturas: [],
+    preguntas: {
+      titulo: 'Las cuatro preguntas que responde',
+      lista: [
+        'Qué falta migrar',
+        'En qué orden conviene hacerlo',
+        'A quién hay que pedírselo',
+        'A quién afecta tocar cada cosa',
+      ],
+    },
     nota: 'Repositorio privado',
   },
   {

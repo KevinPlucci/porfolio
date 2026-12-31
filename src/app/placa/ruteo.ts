@@ -63,13 +63,13 @@ export function rutearRiel(
   proyectos: readonly Pick<Proyecto, 'id' | 'utn'>[],
   { ancho, alto }: Medidas,
   salto: number,
-): { proyecto: string; trazo: string; y: number }[] {
+): { proyecto: string; trazo: string }[] {
   const x = ancho - 7;
   const chaflan = Math.min(10, x);
   return proyectos.flatMap((p, fila) => {
     if (!p.utn) return [];
     const y = salto + (alto / proyectos.length) * (fila + 0.5);
-    return [{ proyecto: p.id, y, trazo: `M${x} 0 V${y - chaflan} L${x - chaflan} ${y} H0` }];
+    return [{ proyecto: p.id, trazo: `M${x} 0 V${y - chaflan} L${x - chaflan} ${y} H0` }];
   });
 }
 

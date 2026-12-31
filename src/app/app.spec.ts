@@ -24,6 +24,15 @@ describe('Portfolio', () => {
     }
   });
 
+  it('cada proyecto muestra sus capturas o sus propias preguntas', async () => {
+    const { el } = await montar();
+    for (const p of PROYECTOS) {
+      expect(p.capturas.length > 0 || !!p.preguntas, p.id).toBe(true);
+    }
+    expect(el.querySelectorAll('.preguntas').length).toBe(1);
+    expect(el.querySelector('article#km-masters .preguntas')?.textContent).toContain('Qué falta migrar');
+  });
+
   it('las capturas declaradas existen', () => {
     for (const c of PROYECTOS.flatMap((p) => p.capturas)) {
       expect(existsSync(`public/img/${c.archivo}.webp`), c.archivo).toBe(true);

@@ -9,6 +9,9 @@ import {
 } from '@angular/core';
 import { Captura } from '../datos/proyectos';
 
+/** Milisegundos sin eventos de scroll para dar la tira por quieta. */
+const ESPERA_SCROLL = 120;
+
 /** Carrusel nativo (scroll con snap) y visor a pantalla completa con <dialog>. */
 @Component({
   selector: 'app-capturas',
@@ -28,9 +31,12 @@ export class Capturas {
   private readonly tira = viewChild.required<ElementRef<HTMLElement>>('tira');
   private readonly visor = viewChild.required<ElementRef<HTMLDialogElement>>('visor');
 
+  private quieto?: ReturnType<typeof setTimeout>;
+
   protected mover(paso: number): void {
     const total = this.capturas().length;
     const destino = (this.actual() + paso + total) % total;
+    clearTimeout(this.quieto);
     this.actual.set(destino);
     const tira = this.tira().nativeElement;
     const cuadro = tira.children[destino] as HTMLElement;
@@ -40,8 +46,12 @@ export class Capturas {
   protected alDesplazar(): void {
     // Con las de teléfono entran varias a la vez: ahí «la actual» la decide quien toca.
     if (this.movil()) return;
-    const tira = this.tira().nativeElement;
-    this.actual.set(Math.round(tira.scrollLeft / tira.clientWidth));
+    // Se espera a que la tira frene: a mitad de la animación la posición todavía no es la elegida.
+    clearTimeout(this.quieto);
+    this.quieto = setTimeout(() => {
+      const tira = this.tira().nativeElement;
+      this.actual.set(Math.round(tira.scrollLeft / tira.clientWidth));
+    }, ESPERA_SCROLL);
   }
 
   protected ampliar(indice: number): void {

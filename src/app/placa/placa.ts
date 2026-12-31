@@ -32,7 +32,6 @@ export class Placa {
   protected readonly alto = ALTO;
   protected readonly salto = SALTO;
   protected readonly anchoRiel = ANCHO_RIEL;
-  /** De abajo hacia arriba: así el tramo encendido más corto no queda tapado. */
   protected readonly riel = rutearRiel(PROYECTOS, { ancho: ANCHO_RIEL, alto: ALTO }, SALTO).map((r) => ({
     ...r,
     de: PROYECTOS.find((p) => p.id === r.proyecto)!,

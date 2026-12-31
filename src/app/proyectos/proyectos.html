@@ -3,14 +3,13 @@
     <div class="muestra">
       @if (p.capturas.length) {
         <app-capturas [capturas]="p.capturas" [nombre]="p.nombre" [movil]="!!p.movil" />
-      } @else {
+      } @else if (p.preguntas) {
         <div class="preguntas">
-          <p>Las cuatro preguntas que responde</p>
+          <p>{{ p.preguntas.titulo }}</p>
           <ul>
-            <li>Qué falta migrar</li>
-            <li>En qué orden conviene hacerlo</li>
-            <li>A quién hay que pedírselo</li>
-            <li>A quién afecta tocar cada cosa</li>
+            @for (q of p.preguntas.lista; track q) {
+              <li>{{ q }}</li>
+            }
           </ul>
         </div>
       }
