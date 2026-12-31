@@ -58,3 +58,7 @@ footer {
   nav .marca { display: none; }
   nav div { justify-content: space-between; width: 100%; }
 }
+
+@media (max-width: 480px) {
+  nav div { gap: clamp(8px, 3vw, 14px); font-size: clamp(13.5px, 3.8vw, 16px); }
+}

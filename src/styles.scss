@@ -19,11 +19,11 @@
   --texto: 'Figtree', system-ui, sans-serif;
   --margen: max(20px, calc((100vw - 1320px) / 2));
 
-  --campo: light-dark(#c8102e, #8f0b20);
-  --placa: light-dark(#8f0a20, #5e0715);
-  --placa-luz: light-dark(#a90d27, #74091a);
-  --placa-canto: light-dark(#5f0414, #39030c);
-  --pista: light-dark(#cf4058, #9c2438);
+  --campo: light-dark(#93303f, #5a1c27);
+  --placa: light-dark(#6d1f2c, #421219);
+  --placa-luz: light-dark(#7f2937, #521a24);
+  --placa-canto: light-dark(#451019, #280a0f);
+  --pista: light-dark(#b5606c, #7d3a45);
   --oro: #f0c869;
 
   --papel: light-dark(#fff, #171012);
@@ -31,7 +31,7 @@
   --suave: light-dark(#64555a, #b9a8ac);
   --tenue: light-dark(#f3eeef, #221719);
   --linea: light-dark(#dccfd2, #3a2a2e);
-  --acento: light-dark(#c8102e, #ff6078);
+  --acento: light-dark(#93303f, #e58a96);
 }
 
 :root[data-theme='light'] { color-scheme: light; }
@@ -66,7 +66,7 @@ h2 { font: 800 clamp(34px, 4.4vw, 58px) / 1 var(--titulos); font-stretch: 88%; }
   text-decoration: none;
   cursor: pointer;
 
-  &.claro { background: #fff; color: #7d0a1e; }
+  &.claro { background: #fff; color: #6d1f2c; }
   &.borde { border-color: currentColor; background: none; color: inherit; }
   &:hover { filter: brightness(0.92); }
 }
