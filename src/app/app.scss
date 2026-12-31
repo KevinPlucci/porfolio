@@ -8,7 +8,7 @@ nav {
   gap: 20px;
   padding-inline: var(--margen);
   background: var(--campo);
-  color: #fff;
+  color: var(--claro);
 
   div { display: flex; gap: clamp(14px, 2.4vw, 32px); overflow-x: auto; scrollbar-width: none; }
   a { flex: none; padding-block: 14px; color: inherit; font-weight: 600; text-decoration: none; }
@@ -23,7 +23,7 @@ nav {
   align-items: center;
   padding: clamp(24px, 4vw, 56px) var(--margen) clamp(32px, 4vw, 56px);
   background: var(--campo);
-  color: #fff;
+  color: var(--claro);
 }
 
 h1 { margin: 0; font: 800 clamp(46px, 6.4vw, 92px) / 0.94 var(--titulos); font-stretch: 85%; }
@@ -42,7 +42,7 @@ app-placa { scroll-margin-top: 76px; }
 footer {
   padding: clamp(48px, 7vw, 104px) var(--margen) 40px;
   background: var(--campo);
-  color: #fff;
+  color: var(--claro);
 
   h2 { margin: 0; }
   .correo { margin: 10px 0 0; font: 600 clamp(20px, 3.4vw, 40px) / 1.2 var(--titulos); overflow-wrap: anywhere; }

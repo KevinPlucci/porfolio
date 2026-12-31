@@ -26,11 +26,13 @@
   --pista: light-dark(#b5606c, #7d3a45);
   --oro: #f0c869;
 
-  --papel: light-dark(#fff, #171012);
+  --papel: light-dark(#efe3df, #171012);
+  /* El «blanco» del sitio: texto y botones sobre bordó. */
+  --claro: #f4e8e4;
   --tinta: light-dark(#1d1214, #f6eeef);
-  --suave: light-dark(#64555a, #b9a8ac);
-  --tenue: light-dark(#f3eeef, #221719);
-  --linea: light-dark(#dccfd2, #3a2a2e);
+  --suave: light-dark(#5c4a4e, #b9a8ac);
+  --tenue: light-dark(#e4d4cf, #221719);
+  --linea: light-dark(#cbb5b0, #3a2a2e);
   --acento: light-dark(#93303f, #e58a96);
 }
 
@@ -66,7 +68,7 @@ h2 { font: 800 clamp(34px, 4.4vw, 58px) / 1 var(--titulos); font-stretch: 88%; }
   text-decoration: none;
   cursor: pointer;
 
-  &.claro { background: #fff; color: #6d1f2c; }
+  &.claro { background: var(--claro); color: #6d1f2c; }
   &.borde { border-color: currentColor; background: none; color: inherit; }
   &:hover { filter: brightness(0.92); }
 }
