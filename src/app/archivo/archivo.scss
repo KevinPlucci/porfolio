@@ -66,3 +66,5 @@ p { max-width: 64ch; margin: 3px 0 0; color: var(--suave); }
   .stack, .enlaces { grid-column: 2; }
   .enlaces:empty { display: none; }
 }
+
+input::placeholder { color: var(--suave); opacity: 1; }
