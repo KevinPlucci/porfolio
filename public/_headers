@@ -1,0 +1,6 @@
+# main-* y styles-* quedan afuera a propósito: estas reglas también alcanzan a los 404, y uno de esos
+# archivos guardado como error durante un despliegue dejaría la página rota para ese visitante.
+/media/*
+  Cache-Control: public, max-age=2592000
+/img/*
+  Cache-Control: public, max-age=86400

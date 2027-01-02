@@ -41,7 +41,6 @@ h1 {
 .presentacion { padding-top: clamp(0px, 1.6vw, 28px); }
 .presentacion p { max-width: 46ch; }
 .acciones { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
-app-placa { scroll-margin-top: 96px; }
 
 /* El bus sale de la portada y baja hasta el contacto. La luz acompaña al scroll. */
 .circuito {

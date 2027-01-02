@@ -26,6 +26,8 @@ npm run build                  # dist/portfolio/browser
 | Conectar un proyecto al procesador (hecho en la carrera) | `utn: true` en `src/app/datos/proyectos.ts` |
 | Agregar un trabajo a la lista | `src/app/datos/archivo.ts` |
 | Sumar capturas | `public/img/*.webp`, 1280 × 800 (o 480 × 1046 de teléfono) |
+| Cambiar la imagen que aparece al compartir el enlace | `public/img/compartir.jpg`, 1200 × 630 |
+| Usar otro grosor o ancho en los títulos | `src/fuentes/saira-titulos.woff2` solo trae grosores 600 a 800 y anchos 100 a 125 % |
 
 ## Publicar
 

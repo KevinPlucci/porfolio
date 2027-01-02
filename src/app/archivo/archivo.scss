@@ -13,8 +13,8 @@
     padding: 0 14px;
     border: 2px solid var(--linea);
     border-radius: 6px;
-    background: var(--papel);
-    color: var(--tinta);
+    background: var(--placa);
+    color: var(--claro);
     font: inherit;
   }
 
@@ -27,7 +27,7 @@ button {
   border: 0;
   border-radius: 6px;
   background: var(--tenue);
-  color: var(--tinta);
+  color: var(--claro);
   font: inherit;
   font-weight: 600;
   cursor: pointer;
@@ -51,16 +51,16 @@ li {
 
 h3 { margin: 0; font: 700 20px/1.2 var(--titulos); }
 p { max-width: 64ch; margin: 3px 0 0; color: var(--suave); }
-.anio { color: var(--acento); font: 700 20px/1.2 var(--titulos); font-variant-numeric: tabular-nums; }
+.anio { color: var(--oro); font: 700 20px/1.2 var(--titulos); font-variant-numeric: tabular-nums; }
 .stack { font-size: 15px; }
 .enlaces { display: flex; gap: 18px; }
 
 .enlaces a {
   display: inline-block;
   padding-block: 10px;
-  color: var(--tinta);
+  color: var(--claro);
   font-weight: 700;
-  text-decoration-color: var(--acento);
+  text-decoration-color: var(--oro);
   text-underline-offset: 4px;
 }
 

@@ -1,9 +1,10 @@
 @font-face {
   font-family: 'Saira';
-  font-weight: 100 900;
-  font-stretch: 50% 125%;
+  /* Recortada a los grosores y anchos que usan los títulos: 41 KB en lugar de 110. */
+  font-weight: 600 800;
+  font-stretch: 100% 125%;
   font-display: swap;
-  src: url('@fontsource-variable/saira/files/saira-latin-standard-normal.woff2') format('woff2');
+  src: url('./fuentes/saira-titulos.woff2') format('woff2');
 }
 
 @font-face {
@@ -30,13 +31,10 @@
   --oro: #f0c869;
   --cobre: #a8553f;
 
-  --papel: var(--placa);
   --claro: #f8e9e3;
-  --tinta: #f8e9e3;
   --suave: #eccfca;
   --tenue: #7f2b39;
   --linea: rgb(255 214 206 / 0.2);
-  --acento: var(--oro);
 }
 
 *, *::before, *::after { box-sizing: border-box; min-width: 0; }
@@ -48,7 +46,7 @@ body {
   overflow-x: clip;
   background: var(--campo)
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360' fill='none' stroke='%23a5404f' stroke-width='1.5'%3E%3Cpath d='M0 60h110l40 40v90l50 50h160M0 90h98l22 22v98l60 60h180M240 0v70l40 40h80M270 0v58l30 30h60M60 360v-70l-30-30H0'/%3E%3Ccircle cx='200' cy='130' r='5'/%3E%3Ccircle cx='60' cy='180' r='5'/%3E%3Cpath d='M200 135v40l30 30h130M60 185v35l-20 20H0'/%3E%3C/svg%3E");
-  color: var(--tinta);
+  color: var(--claro);
   font: 17px/1.55 var(--texto);
 }
 

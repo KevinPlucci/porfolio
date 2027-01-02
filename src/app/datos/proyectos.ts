@@ -39,8 +39,6 @@ export interface Proyecto {
   tecnologias: TecnologiaId[];
   /** El resto del stack, solo como texto. */
   ademas: string[];
-  /** Color de fondo de las capturas: el propio de cada app. */
-  fondo: string;
   capturas: Captura[];
   /** Qué responde la app: ocupa el lugar de las capturas cuando no hay. */
   preguntas?: { titulo: string; lista: string[] };
@@ -71,7 +69,6 @@ export const PROYECTOS: Proyecto[] = [
     ],
     tecnologias: ['angular', 'nestjs', 'ionic', 'capacitor', 'postgresql', 'docker'],
     ademas: ['Drizzle ORM', 'GitHub Actions', 'Playwright', 'Sentry'],
-    fondo: '#5c0f12',
     capturas: [
       { archivo: 'ps3-1', pie: 'La colección, con carátulas y regiones' },
       { archivo: 'ps3-2', pie: 'Tablero con el progreso por región y año' },
@@ -96,7 +93,6 @@ export const PROYECTOS: Proyecto[] = [
     ],
     tecnologias: ['angular', 'nestjs', 'ionic', 'postgresql', 'docker'],
     ademas: ['Python', 'FFmpeg', 'Vitest'],
-    fondo: '#2a3130',
     capturas: [
       { archivo: 'latas-1', pie: 'Radar de Mirage con las granadas disponibles' },
       { archivo: 'latas-2', pie: 'Granadas por partida de cada equipo' },
@@ -120,7 +116,6 @@ export const PROYECTOS: Proyecto[] = [
     ],
     tecnologias: ['angular', 'postgresql', 'supabase'],
     ademas: ['PWA', 'Vercel'],
-    fondo: '#a51c24',
     capturas: [
       { archivo: 'cine-1', pie: 'Compra con mapa de butacas' },
       { archivo: 'cine-2', pie: 'Cartelera con buscador y géneros' },
@@ -146,7 +141,6 @@ export const PROYECTOS: Proyecto[] = [
     ],
     tecnologias: ['angular', 'nestjs', 'mongodb'],
     ademas: ['Mongoose', 'Chart.js', 'PWA', 'Vercel', 'Render'],
-    fondo: '#17623a',
     capturas: [
       { archivo: 'vestuario-1', pie: 'Publicaciones de ejemplo, inventadas para la demostración' },
       { archivo: 'vestuario-2', pie: 'Ingreso con correo o nombre de usuario' },
@@ -171,7 +165,6 @@ export const PROYECTOS: Proyecto[] = [
     ],
     tecnologias: ['angular', 'ionic', 'capacitor', 'supabase'],
     ademas: ['Firebase Cloud Messaging', 'Lector de QR'],
-    fondo: '#d9531e',
     movil: true,
     capturas: [
       { archivo: 'cyberia-1', pie: 'Ingreso con accesos rápidos por perfil' },
@@ -199,7 +192,6 @@ export const PROYECTOS: Proyecto[] = [
     ],
     tecnologias: ['angular', 'nestjs', 'sqlserver', 'docker'],
     ademas: ['TypeORM', 'Tailwind CSS'],
-    fondo: '#1f3a5f',
     capturas: [],
     preguntas: {
       titulo: 'Las cuatro preguntas que responde',
@@ -226,7 +218,6 @@ export const PROYECTOS: Proyecto[] = [
     ],
     tecnologias: ['angular', 'firebase'],
     ademas: ['AngularFire', 'reCAPTCHA', 'jsPDF'],
-    fondo: '#2b7f8c',
     capturas: [
       { archivo: 'clinica-1', pie: 'Pantalla de bienvenida' },
       { archivo: 'clinica-2', pie: 'Registro de pacientes y especialistas' },
@@ -248,7 +239,6 @@ export const PROYECTOS: Proyecto[] = [
     ],
     tecnologias: ['angular', 'firebase'],
     ademas: ['Firestore', 'RxJS'],
-    fondo: '#1d5fa8',
     capturas: [{ archivo: 'sala-1', pie: 'Inicio con los accesos a cada juego' }],
     demo: 'https://portfolio-b3557.web.app',
     repo: 'https://github.com/KevinPlucci/mi-portfolio',

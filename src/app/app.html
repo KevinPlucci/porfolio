@@ -18,7 +18,7 @@
         cada pista, una tecnología. Tocá cualquiera para seguir la señal.
       </p>
       <p class="acciones">
-        <a class="boton claro" [href]="cv.href" [attr.download]="cv.download" [attr.target]="cv.target" rel="noopener">Descargar CV</a>
+        <a class="boton" [href]="cv.href" [attr.download]="cv.download" [attr.target]="cv.target" rel="noopener">Descargar CV</a>
         <a class="boton borde" [href]="perfil.github" target="_blank" rel="noopener">GitHub</a>
         <a class="boton borde" [href]="perfil.linkedin" target="_blank" rel="noopener">LinkedIn</a>
       </p>
@@ -28,7 +28,7 @@
 
   <div class="circuito">
     <div class="linea" aria-hidden="true"><i></i></div>
-  <section id="proyectos" class="proyectos">
+  <section id="proyectos">
     <h2>Proyectos</h2>
     <app-proyectos />
   </section>
@@ -50,7 +50,7 @@
   <h2>¿Hablamos?</h2>
   <p class="correo">{{ perfil.email }}</p>
   <p class="acciones">
-    <button class="boton claro" type="button" (click)="copiarEmail()" aria-live="polite">
+    <button class="boton" type="button" (click)="copiarEmail()" aria-live="polite">
       @switch (copiado()) {
         @case ('si') { Email copiado }
         @case ('error') { No se pudo copiar }
